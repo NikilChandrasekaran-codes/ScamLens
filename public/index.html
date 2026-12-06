@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScamLens — Pause. Check. Stay safe.</title>
+    <meta
+      name="description"
+      content="ScamLens helps you pause and check suspicious messages, emails, and links using hybrid rule checks and AI analysis."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+                <circle cx="11.5" cy="11.5" r="2.75" />
+                <path d="M13.5 13.5L16 16" />
+              </svg>
+            </span>
+            <div>
+              <h1 class="brand-title" id="brand-title">ScamLens</h1>
+              <p class="brand-tagline" id="brand-tagline">Pause. Check. Stay safe.</p>
+            </div>
+          </div>
+
+          <div class="language-switcher" role="group" aria-labelledby="language-group-label">
+            <span id="language-group-label" class="sr-only">Language</span>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="card input-card" aria-labelledby="input-heading">
+          <div class="card-header-row">
+            <h2 id="input-heading" class="section-heading">Check a suspicious message or link</h2>
+          </div>
+
+          <form id="analyze-form" novalidate>
+            <label for="message-input" id="input-label" class="input-label">
+              Paste the SMS, email, WhatsApp message, or link you want to check
+            </label>
+            <textarea
+              id="message-input"
+              name="message"
+              rows="6"
+              maxlength="4000"
+              aria-describedby="char-counter input-error"
+              placeholder="Example: Urgent! Your bank KYC has expired. Update within 2 hours at http://sbi-kyc-update.xyz or your account will be blocked."
+            ></textarea>
+
+            <div class="input-meta-row">
+              <span id="char-counter" class="char-counter">0 / 4000</span>
+              <button type="button" id="clear-btn" class="text-btn" hidden>
+                Clear
+              </button>
+            </div>
+
+            <p id="input-error" class="inline-error" role="alert" hidden></p>
+
+            <div class="action-row">
+              <button type="submit" id="check-btn" class="primary-btn">
+                <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <span id="check-btn-text">Check message</span>
+              </button>
+
+              <button
+                type="button"
+                id="try-example-btn"
+                class="secondary-btn"
+                aria-expanded="false"
+                aria-controls="example-tray"
+              >
+                <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16" />
+                  <path d="M4 12h12" />
+                  <path d="M4 17h8" />
+                </svg>
+                <span id="try-example-text">Try an example</span>
+              </button>
+            </div>
+
+            <div id="example-tray" class="example-tray" hidden>
+              <p id="example-tray-label" class="example-tray-label">Sample messages to test</p>
+              <div id="example-list" class="example-list"></div>
+            </div>
+          </form>
+
+          <div
+            id="scan-status-region"
+            class="scan-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+          >
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="scan-status-text" class="scan-status-text">Reading the message...</p>
+          </div>
+        </section>
+
+        <section
+          id="result-card"
+          class="card result-card"
+          aria-labelledby="result-heading"
+          aria-live="polite"
+          hidden
+        >
+          <div id="quick-check-banner" class="notice-banner info-banner" hidden>
+            <svg class="notice-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4" />
+              <path d="M12 16h.01" />
+            </svg>
+            <p id="quick-check-text"></p>
+          </div>
+
+          <div class="result-top-row">
+            <h2 id="result-heading" class="section-heading">Scan result</h2>
+            <button type="button" id="copy-warning-btn" class="secondary-btn compact-btn">
+              <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-warning-text">Copy warning message</span>
+            </button>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+
+          <div id="risk-summary-box" class="risk-summary-box" data-tone="green">
+            <div class="risk-header-row">
+              <div>
+                <p id="risk-meter-label" class="risk-caption">Estimated scam risk</p>
+                <div class="risk-score-row">
+                  <span id="risk-percentage" class="risk-percentage">5%</span>
+                  <span id="risk-badge" class="risk-badge" data-tone="green">
+                    <svg id="risk-badge-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span id="risk-level-text">Low risk</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="risk-meter-track"
+              role="progressbar"
+              aria-valuemin="3"
+              aria-valuemax="97"
+              aria-valuenow="5"
+              id="risk-progressbar"
+              aria-labelledby="risk-meter-label"
+            >
+              <div id="risk-meter-fill" class="risk-meter-fill"></div>
+            </div>
+
+            <div class="tactic-row">
+              <span id="scam-tactic-label" class="tactic-label">Scam tactic</span>
+              <span id="scam-tactic-value" class="tactic-value"></span>
+            </div>
+          </div>
+
+          <div id="low-risk-banner" class="notice-banner caution-banner" hidden>
+            <svg class="notice-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+              <path d="M12 9v4" />
+              <path d="M12 16h.01" />
+            </svg>
+            <p id="low-risk-text"></p>
+          </div>
+
+          <div class="result-block">
+            <h3 id="reasons-heading" class="block-heading">Why it may be risky</h3>
+            <ul id="reasons-list" class="reasons-list"></ul>
+            <button type="button" id="toggle-reasons-btn" class="text-btn" hidden></button>
+          </div>
+
+          <div class="result-block">
+            <h3 id="highlighted-heading" class="block-heading">Message breakdown</h3>
+            <p id="highlighted-subheading" class="block-subheading">
+              Suspicious parts are highlighted below with plain-language notes.
+            </p>
+            <div id="highlighted-text-box" class="highlighted-text-box"></div>
+            <p id="no-phrases-msg" class="muted-note" hidden></p>
+            <ul id="phrase-notes-list" class="phrase-notes-list"></ul>
+          </div>
+
+          <div class="result-block">
+            <h3 id="next-steps-heading" class="block-heading">What to do</h3>
+            <div class="steps-grid">
+              <div class="step-panel">
+                <h4 id="not-clicked-heading" class="step-panel-title">I haven't clicked</h4>
+                <ul id="not-clicked-list" class="step-list"></ul>
+              </div>
+              <div class="step-panel urgent-step-panel">
+                <h4 id="already-acted-heading" class="step-panel-title">
+                  I already clicked, paid or shared an OTP
+                </h4>
+                <ul id="already-acted-list" class="step-list"></ul>
+                <p id="india-help-note" class="india-help-note"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script defer src="./i18n.js"></script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Vercel local state
+.vercel
+
+# Logs and OS artifacts
+*.log
+.DS_Store
+Thumbs.db
