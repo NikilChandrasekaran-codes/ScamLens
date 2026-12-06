@@ -29,15 +29,7 @@ ScamLens gives everyday users a calm, readable second opinion in seconds across 
 - **Built-In Examples**: Includes several realistic scam examples and a genuine message under **"Try an example"**.
 - **Accessible by Design**: Semantic HTML, visible keyboard focus, ARIA live regions for scan progress and results, and high-contrast light UI.
 
----
 
-## Screenshots
-
-> Add screenshots of the desktop and mobile views after deploying or running locally.
-
-| Desktop View | Mobile View |
-| --- | --- |
-| `![ScamLens Desktop Placeholder](./docs/screenshot-desktop.png)` | `![ScamLens Mobile Placeholder](./docs/screenshot-mobile.png)` |
 
 ---
 
